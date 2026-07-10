@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爸爸的话</title>
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:    #08090D;
+  --bg2:   #0D0E15;
+  --bg3:   #12131C;
+  --gold:  #C9A84C;
+  --gold2: #E8D5A3;
+  --gold3: #6B5420;
+  --white: #F0EDE8;
+  --dim:   rgba(240,237,232,.48);
+  --dim2:  rgba(240,237,232,.22);
+  --line:  rgba(201,168,76,.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+  font-weight: 300;
+  line-height: 1;
+  min-height: 100vh;
+}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 60px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative corner lines */
+.hero::before, .hero::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(201,168,76,.12);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.hero::before { inset: 40px; }
+.hero::after  { inset: 52px; opacity: .5; }
+
+/* radial gold glow */
+.hero-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(201,168,76,.055) 0%, transparent 68%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: .65rem; letter-spacing: 6px;
+  text-transform: uppercase; color: var(--gold);
+  opacity: .7; margin-bottom: 36px;
+  position: relative; z-index: 1;
+}
+
+.hero-title {
+  font-size: clamp(4rem, 14vw, 9rem);
+  font-weight: 200; line-height: 1;
+  letter-spacing: -3px; color: var(--white);
+  position: relative; z-index: 1;
+  margin-bottom: 6px;
+}
+.hero-title em {
+  font-style: italic; color: var(--gold2);
+  font-weight: 300;
+}
+
+.hero-sub {
+  font-size: .72rem; letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(240,237,232,.25);
+  position: relative; z-index: 1;
+  margin-bottom: 56px;
+}
+
+.hero-orn {
+  display: flex; align-items: center; gap: 14px;
+  position: relative; z-index: 1; margin-bottom: 56px;
+}
+.orn-line { width: 50px; height: 1px; background: var(--gold); opacity: .35; }
+.orn-dia  { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); }
+
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  z-index: 1; text-align: center;
+  color: rgba(240,237,232,.2);
+  font-size: .6rem; letter-spacing: 3px; text-transform: uppercase;
+}
+.scroll-bar {
+  width: 1px; height: 40px;
+  background: linear-gradient(var(--gold), transparent);
+  margin: 0 auto 10px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.2} 50%{opacity:.8} }
+
+/* ── STICKY NAV ─────────────────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(8,9,13,.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 40px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+@media(max-width:600px){ .nav { padding: 12px 20px; } }
+
+.nav-logo {
+  font-size: .72rem; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(255,255,255,.2);
+  flex-shrink: 0;
+}
+
+.nav-filters {
+  display: flex; gap: 6px; flex-wrap: wrap; flex: 1;
+}
+.nf {
+  border: 1px solid rgba(255,255,255,.09);
+  background: transparent; color: rgba(255,255,255,.28);
+  padding: 5px 13px; font-size: .62rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; font-family: inherit;
+  transition: border-color .2s, color .2s, background .2s;
+  border-radius: 1px;
+}
+.nf:hover { border-color: var(--gold); color: var(--gold); }
+.nf.on    { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+
+.nav-search {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--white); padding: 7px 14px;
+  font-size: .78rem; font-family: inherit;
+  outline: none; width: 180px; flex-shrink: 0;
+  transition: border-color .2s;
+  border-radius: 1px;
+}
+.nav-search:focus { border-color: rgba(201,168,76,.4); }
+.nav-search::placeholder { color: rgba(255,255,255,.18); }
+@media(max-width:700px){ .nav-search { width: 120px; } }
+
+/* count */
+.nav-count {
+  font-size: .65rem; letter-spacing: 2px;
+  color: rgba(201,168,76,.4); flex-shrink: 0;
+}
+
+/* ── SECTION DIVIDER ─────────────────────────────────────────── */
+.section-div {
+  max-width: 1400px; margin: 40px auto 0;
+  padding: 0 40px;
+  display: flex; align-items: center; gap: 20px;
+}
+@media(max-width:600px){ .section-div { padding: 0 20px; } }
+.sd-text {
+  font-size: .62rem; letter-spacing: 4px;
+  text-transform: uppercase; color: rgba(255,255,255,.15);
+  white-space: nowrap;
+}
+.sd-line { flex: 1; height: 1px; background: var(--line); }
+
+/* ── GRID ────────────────────────────────────────────────────── */
+.grid {
+  max-width: 1400px; margin: 20px auto 0;
+  padding: 0 40px 80px;
+  columns: 3; column-gap: 20px;
+}
+@media(max-width:1050px){ .grid { columns: 2; } }
+@media(max-width:620px) { .grid { columns: 1; padding: 0 20px 60px; } }
+
+/* ── CARD ────────────────────────────────────────────────────── */
+.card {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,.055);
+  border-top: 1px solid rgba(201,168,76,.25);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+
+/* left gold accent line on hover */
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 2px; height: 0;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  transition: height .4s ease;
+}
+.card:hover::before { height: 100%; }
+.card:hover {
+  border-color: rgba(201,168,76,.22);
+  box-shadow: 0 0 36px rgba(201,168,76,.04), 0 8px 32px rgba(0,0,0,.3);
+  transform: translateY(-2px);
+}
+
+/* ghost number */
+.card-n {
+  font-size: 4.5rem; font-weight: 100;
+  color: rgba(201,168,76,.05);
+  line-height: 1; margin-bottom: -14px;
+  display: block; letter-spacing: -2px;
+}
+
+/* tag line */
+.card-tag {
+  display: flex; align-items: center;
+  gap: 8px; margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.tag-dot {
+  width: 3px; height: 3px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+.tag-label {
+  font-size: .58rem; letter-spacing: 3.5px;
+  text-transform: uppercase; color: rgba(201,168,76,.5);
+}
+
+/* title */
+.card-title {
+  font-size: 1.02rem; font-weight: 400;
+  color: var(--white); line-height: 1.6;
+  margin-bottom: 18px; letter-spacing: .2px;
+}
+
+/* divider */
+.card-div {
+  width: 28px; height: 1px;
+  background: rgba(201,168,76,.28);
+  margin-bottom: 18px;
+}
+
+/* highlight quote */
+.card-hl {
+  font-size: .87rem; font-style: italic;
+  color: var(--gold2); line-height: 1.9;
+  padding-left: 14px;
+  border-left: 1px solid rgba(201,168,76,.38);
+  margin-bottom: 4px;
+}
+
+/* body */
+.card-body {
+  font-size: .8rem; line-height: 2;
+  color: var(--dim);
+}
+.card-body p { margin-bottom: 10px; }
+.card-body p:last-child { margin: 0; }
+.card-body strong { color: rgba(240,237,232,.78); font-weight: 400; }
+
+/* ── DETAILS ─────────────────────────────────────────────────── */
+details { margin-top: 16px; }
+
+details summary {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .6rem; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(201,168,76,.45);
+  cursor: pointer; list-style: none;
+  padding: 6px 0;
+  transition: color .2s;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: '';
+  width: 12px; height: 1px;
+  background: currentColor; flex-shrink: 0;
+  transition: width .2s;
+}
+details summary:hover { color: var(--gold); }
+details summary:hover::before { width: 20px; }
+
+details[open] summary { color: var(--gold); }
+details[open] summary::after { content: ' ↑'; }
+details summary::after { content: ' ↓'; }
+
+details .card-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.04);
+}
+
+/* ── HIDDEN STATE ───────────────────────────────────────────── */
+.card[data-hide="1"] { display: none; }
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 48px 40px;
+  text-align: center;
+}
+.footer-orn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 18px;
+}
+.footer-orn span { width: 36px; height: 1px; background: var(--gold); opacity: .3; }
+.footer-orn i { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); display: block; }
+.footer-txt {
+  font-size: .85rem; color: rgba(255,255,255,.2);
+  letter-spacing: 1px;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold3); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">A Collection of Wisdom</div>
+  <h1 class="hero-title">爸爸的<em>话</em></h1>
+  <p class="hero-sub">人生路上的叮嘱与智慧 · 42 Cards</p>
+  <div class="hero-orn">
+    <div class="orn-line"></div>
+    <div class="orn-dia"></div>
+    <div class="orn-line"></div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">爸爸的话</div>
+  <div class="nav-filters">
+    <button class="nf on"  data-f="全部"   onclick="setF(this)">All</button>
+    <button class="nf" data-f="关系情感" onclick="setF(this)">关系情感</button>
+    <button class="nf" data-f="认知思维" onclick="setF(this)">认知思维</button>
+    <button class="nf" data-f="财富事业" onclick="setF(this)">财富事业</button>
+    <button class="nf" data-f="自我成长" onclick="setF(this)">自我成长</button>
+    <button class="nf" data-f="人性洞察" onclick="setF(this)">人性洞察</button>
+    <button class="nf" data-f="处世智慧" onclick="setF(this)">处世智慧</button>
+  </div>
+  <input class="nav-search" type="text" placeholder="搜索…" oninput="doSearch(this.value)">
+  <div class="nav-count" id="cnt">42 / 42</div>
+</nav>
+
+<!-- SECTION DIV -->
+<div class="section-div">
+  <span class="sd-text">Cards</span>
+  <div class="sd-line"></div>
+</div>
+
+<!-- GRID -->
+<div class="grid" id="grid">
+
+<div class="card" data-cat="关系情感">
+  <span class="card-n">01</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">关系情感</span></div>
+  <div class="card-title">留住一段关系的三个条件</div>
+  <div class="card-div"></div>
+  <div class="card-hl">这段关系将走向何方，对自己有什么裨益呢？自己在这段关系中有什么位置？</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>你要想留住一段关系，必须具备以下三个条件！</p><p><strong>第一，认知思维。</strong>三观必须一致，也就是同频共振。<strong>第二，</strong>你身上有他需要的价值，而且能持续不断的输出。<strong>第三，</strong>相处比较融洽。</p><p>这三点最重要的是前两点决定了第三点！但是给人的感觉是第三点最重要，前两点忽略不计！</p><p>无论是他不具备你留住他，还是你不具备他留住你，都是社会道德和法律绑架使然，你始终没有走出别人给你设置的思维认知的牢笼！最终丢失了自己！</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">02</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">唯一能托举你的，只有持续迭代的自己</div>
+  <div class="card-div"></div>
+  <div class="card-hl">主动权不是任何能人所固有的，只是聪明的领导者从虚心研究和正确地估计客观情况，正确地处置行动所产生的东西。</div>
+  <div class="card-body"><p>唯一能托举你的，只有持续迭代的自己。</p></div>
+</div>
+
+<div class="card" data-cat="人性洞察">
+  <span class="card-n">03</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">人性洞察</span></div>
+  <div class="card-title">人性的深渊</div>
+  <div class="card-div"></div>
+  <div class="card-hl">在这世上，有两样东西是不宜直视的：一是太阳，二是人心。</div>
+  <div class="card-body"><p>人性的恶是难以想象的深渊！在外行走，应以最大的警觉性来揣摩他人的意图。</p><p>一人不进庙，二人不观井，三人不抱树，放下助人情结，尊重他人命运。不要进入别人的因果关系里面！</p></div>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">04</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">西游记的真谛</div>
+  <div class="card-div"></div>
+  <div class="card-hl">见天地容易，见众生也不难，唯有见自己，要九九八十一难！</div>
+  <div class="card-body"><p>真经不在西天，而在路途，佛祖不是如来，而是自我，那成群的妖精是人心生的欲望，三个徒弟其实是唐僧的多重人格。</p></div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">05</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">高目标牵引，脚踏实地</div>
+  <div class="card-div"></div>
+  <div class="card-hl">取乎其上，得乎其中；取乎其中，得乎其下。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p><strong>1. 高目标牵引：</strong>先定高目标，用其牵引激发努力和热情。如雷军所说"只要开始追赶，就在赢的路上"，要以乐观精神面对困难。</p><p><strong>2. 目标分解：</strong>定出高目标后，脚踏实地将其分解为可实现的小目标。</p><p><strong>3. 热爱是前提：</strong>懂和爱才能做好事情，热爱是做好事情的源泉，应将工作、学业变成兴趣爱好。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="人性洞察">
+  <span class="card-n">06</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">人性洞察</span></div>
+  <div class="card-title">真正能捆绑住一个人的是沉没成本</div>
+  <div class="card-div"></div>
+  <div class="card-hl">能捆绑住一个人的，不是道德，不是法律，是沉没成本，是代价！</div>
+  <div class="card-body"><p>所有优秀人物，甭管他是什么职业，都没有道德束缚！人生所有的不幸，都是因为你单纯造成的！</p></div>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">07</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">改革是革自己的命</div>
+  <div class="card-div"></div>
+  <div class="card-hl">真正回归到只管自己！放权逐渐的把权放掉，只剩维持自己的生存生活就好了！</div>
+  <div class="card-body"><p>改革是一把手工程，是革自己的命，是对自己的彻底否定。而一家公司要想改革成功，只有借助强大的外力，推翻已有的旧秩序，建立新秩序，才有可能再次重生和延续。</p></div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">08</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">自洽：我如清风拂过山岗</div>
+  <div class="card-div"></div>
+  <div class="card-hl">无论他多么强大，我如清风拂过山岗；无论他多么横行，我如明月照耀大江。任凭东西南北风，我自岿然不动，泰然处之。</div>
+</div>
+
+<div class="card" data-cat="处世智慧">
+  <span class="card-n">09</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">处世智慧</span></div>
+  <div class="card-title">得到提拔，比千万人认可更重要</div>
+  <div class="card-div"></div>
+  <div class="card-hl">得到千万人的认可，不如得到一人的提拔，扶植资源和平台！</div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">10</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">对着镜子告诉自己</div>
+  <div class="card-div"></div>
+  <div class="card-hl">我爱你，不管发生什么。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>我相信你能做到。你已经很努力了，我为你骄傲。你就是你，这就足够了。你的想法很重要，告诉我你在想什么。犯错没关系，我们一起找办法。你有权利说"不"，我支持你。我看到你今天进步了，真棒！你很特别，因为你是独一无二的。感觉难过或者生气是正常的，我们聊聊吧。没事的，我们会一起解决。你做得不好也没关系，我们再试一次。你很坚强，我知道你能面对困难。坚持下去，我看到你的努力了。我们一起学习，一起成长。你有能力让事情变得更好。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">11</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">退让不是力量，冲突中才能成长</div>
+  <div class="card-div"></div>
+  <div class="card-hl">真正的力量是在斗争中锻造出来的。每一次与他人的正面交锋都是一个让自己变得更强大的机会。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>您是否仍然坚信退让能够带来广阔的天地，仍然相信忍让是福报？真正的欣赏源于内心的钦佩，人们只会被坚定的立场和鲜明的个性所吸引。遇到冲突时，不要本能地逃避，只有勇敢面对，才能实现飞跃式的进步。您无需心慈手软，因为那只会削弱自己的威信，增强他人的气焰。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">12</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">真正厉害的人通过升高维度让问题消失</div>
+  <div class="card-div"></div>
+  <div class="card-hl">让问题消失的三重境界：看山是山→看山不是山→看山还是山。智者不消灭问题，而是像水接纳万物、像风吹散乌云，允许一切。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>真正困住人们的不是事件本身，而是看待事件的维度。当提升认知维度，从蚂蚁视角升到人类视角，问题就会消失。</p><p><strong>升维的三大心法：</strong>从受害者视角变为成长者视角；建立宇宙视角的观察站——当下的问题在生命长河中只是逗号；启动意识能量的永动机。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="处世智慧">
+  <span class="card-n">13</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">处世智慧</span></div>
+  <div class="card-title">言辞极合理时，必须提高警觉</div>
+  <div class="card-div"></div>
+  <div class="card-hl">任何人的接近，其目的并非助你实现目标，而是为了实现其个人目的。</div>
+  <div class="card-body"><p>无论遇到何人，若其言辞令你深感认同，此时你必须提高警觉。需思考其言下之意，目的何在？其立场为何？对你而言，利弊何在？即便对方与你利益相悖，其言辞若听起来极为合理，这往往表明对方或许是操纵人性的高手。</p></div>
+</div>
+
+<div class="card" data-cat="人性洞察">
+  <span class="card-n">14</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">人性洞察</span></div>
+  <div class="card-title">人性的三种底色：对人只筛选不教育</div>
+  <div class="card-div"></div>
+  <div class="card-hl">在生活中要学会鉴别这个人的底色是什么样的！所以对人只筛选不教育。</div>
+  <div class="card-body"><p>从人性的角度讲，人可以表现为三种状态：人性的光辉，人性的凉薄，人性的邪恶！由于人基因不同，生活的环境不同，对世界的解读不同，就会表现为三种状态行走在人世间。</p></div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">15</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">人生最大的意义</div>
+  <div class="card-div"></div>
+  <div class="card-hl">前方有星辰大海，脚下有路，这便是最好的人生！</div>
+  <div class="card-body"><p>做自己喜欢的事情，将会带来快乐！与喜欢的人共度时光，将会带来幸福！人生的两大幸事，若能选对，人生便圆满无缺。愿你、愿我、愿我们，所求皆所愿，所愿皆所得！你的存在赋予了这个世界意义，反之，这个世界便失去了色彩。</p></div>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">16</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">迷茫的根源：两种逻辑体系的冲撞</div>
+  <div class="card-div"></div>
+  <div class="card-hl">要摆脱迷茫，关键在于从依赖他人的弱者逻辑走向依靠自我的强者逻辑。</div>
+  <div class="card-body"><p>迷茫的深层次原因，在于社会真实运行体系与小时候所接受的封闭体系之间的激烈冲撞。小时候接受的是弱者逻辑："在家靠父母，出门靠朋友"；社会真实的是强者逻辑："靠山山会倒，靠人人会走，终究要靠自己"。</p></div>
+</div>
+
+<div class="card" data-cat="人性洞察">
+  <span class="card-n">17</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">人性洞察</span></div>
+  <div class="card-title">好人有好报，不是道理，是祝愿</div>
+  <div class="card-div"></div>
+  <div class="card-hl">做善事、好事，应是出于内心觉得其正确，其有效。</div>
+  <div class="card-body"><p>"好人有好报"是吉祥话、祝愿，并非道理，做任何事都有风险，做好事也不例外。善良是一种选择，与能力无必然联系，厉害是通过锻炼锤炼而来，而非黑化就能实现。</p></div>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">18</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">没有谁的时代，只有时代的谁</div>
+  <div class="card-div"></div>
+  <div class="card-hl">无论你有多么的聪明，你只能干你该干的、适合干的、能干的事情。人最终还是环境的产物，大时代的产物！没有谁的时代，只有时代的谁！</div>
+</div>
+
+<div class="card" data-cat="财富事业">
+  <span class="card-n">19</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">财富事业</span></div>
+  <div class="card-title">真正的领导者：建造让砖块自动归位的系统</div>
+  <div class="card-div"></div>
+  <div class="card-hl">领导的最高境界，是让自己"闲下来"，让团队"动起来"。真正的领导者，从不亲手搬砖，而是建造让砖块自动归位的系统。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>真正的领导者，不是埋头填坑的苦力，而是抬头指路的旗手。沉溺于具体工作，看似勤勉，实则是战略上的懒惰；看似负责，实则是管理上的失职。</p><p>"事必躬亲是偷懒"——它剥夺了下属的成长机会，也掩盖了管理能力的匮乏。真正的权威，来自培养出能独当一面的人才。团队强，则领导强；领导若成牛马，团队必成散沙。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">20</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">强者与弱者的根本区别</div>
+  <div class="card-div"></div>
+  <div class="card-hl">自然法则倾向于从富余之处取走，以补给不足之处。然而，在人类社会中，往往是从不足之处取走，以奉送给富余者。</div>
+  <div class="card-body"><p>弱者倾向于以情感为导向，而强者则更注重理性分析。强者追求内在的自我完善，他们独立自主，坚持实事求是，敢于打破常规，并且不畏惧失败。</p></div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">21</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">过程预示结果，心力决定差距</div>
+  <div class="card-div"></div>
+  <div class="card-hl">过程预示着结果的降临，而结果则是对过程的回应。知识的空缺往往导致行为上的不足。</div>
+  <div class="card-body"><p>人与人之间的差异，除了认知上的不同，还包括体力、精力和心力的差异。其中，心力的差异尤为重要，它使人能够迅速洞察事物的本质，调整心态，并以最佳状态积极应对。</p></div>
+</div>
+
+<div class="card" data-cat="关系情感">
+  <span class="card-n">22</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">关系情感</span></div>
+  <div class="card-title">情关：从外求到内求</div>
+  <div class="card-div"></div>
+  <div class="card-hl">我爱一个人，但不会再依赖他；我想一个人，也能坦然接受他的离开；我恨一个人，也能试着送上祝福。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>真正破情关，是一种"见山还是山"的返璞归真。情关的意义，是让我们有机会从外求转为内求。向外寻求认可、满足，十年如一日，内心依旧空虚；而向内探索，挖掘自己的力量，每天都能获得新生。就像古人说的，"昨日种种譬如死，今日种种譬如生"。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="关系情感">
+  <span class="card-n">23</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">关系情感</span></div>
+  <div class="card-title">首先找到自己</div>
+  <div class="card-div"></div>
+  <div class="card-hl">首先要找到自己。自己就是全世界。没了自己，就没了世界。</div>
+  <div class="card-body"><p>甭管想找到什么样的关系，首先要确认自己人生路径的选择，也就是人生目标。自己能独处，能生活，能工作，能快乐，能幸福。这是作为一个人的最基本的前提。这时候，我们就是猎人，而不是猎物，有则锦上添花，无则依旧繁华。</p></div>
+</div>
+
+<div class="card" data-cat="财富事业">
+  <span class="card-n">24</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">财富事业</span></div>
+  <div class="card-title">财富的秘密</div>
+  <div class="card-div"></div>
+  <div class="card-hl">研究经济→政治→历史→哲学→人性→欲望→需求。财富的秘密藏在最深处。</div>
+  <div class="card-body"><p>研究经济时，发现其实是政治。研究政治时，发现其实是历史。研究历史时，发现其实是哲学。研究哲学时，发现其实都是人性。研究人性时，发现其实都是欲望。研究欲望时，发现其实都是需求。</p></div>
+</div>
+
+<div class="card" data-cat="处世智慧">
+  <span class="card-n">25</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">处世智慧</span></div>
+  <div class="card-title">付出与索取，两个游戏规则</div>
+  <div class="card-div"></div>
+  <div class="card-hl">既要有可以付出的东西，也要有索取的本事。</div>
+  <div class="card-body"><p>付出和索取，是这个世界上的两个游戏规则。只是一味的付出、而没有索取的本事，不行。要聪明且理性的选择，然后傻傻付出。索取和回报，才会变得理所当然。</p></div>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">26</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">思维决定命运</div>
+  <div class="card-div"></div>
+  <div class="card-hl">要注意你的思维，因为他很快就会成为你的行为。要小心你的习惯，因为它很快就会变成你的风格。去掉一切中间环节，思维决定命运！</div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">27</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">遇事是十字路口：擦干眼泪，像猛虎一样投入</div>
+  <div class="card-div"></div>
+  <div class="card-hl">到墙旮旯里自己哭上一会儿，然后擦干眼泪，像猛虎一样投入新的生活，你又获得了新生，又得到了成长。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>人在成长过程中遇到事情，实际上就是遇到了十字路口，严格来说是好事。第一，遇到事是检验自己能力最好的时刻。第二，也是考察自己短板的时刻，查缺补漏。第三，锻炼自己的心理素质，正确面对。第四，关注结果，而不是过程。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="财富事业">
+  <span class="card-n">28</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">财富事业</span></div>
+  <div class="card-title">忠于职业，不忠于企业</div>
+  <div class="card-div"></div>
+  <div class="card-hl">忠于自己的职业，了解自己的行业！不断精进，使自己有价值！不要忠于企业，单位！</div>
+  <div class="card-body"><p>做任何事情都要想明白为什么要做。判断标准是什么呢？那就是对自己是否有利——既包括物质方面，也包括精神方面，既包括现在，也包括以后。</p></div>
+</div>
+
+<div class="card" data-cat="财富事业">
+  <span class="card-n">29</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">财富事业</span></div>
+  <div class="card-title">做有积累的事情，不要用命换钱</div>
+  <div class="card-div"></div>
+  <div class="card-hl">那不叫挣钱，那叫用命换钱。</div>
+  <div class="card-body"><p>做有积累的事情。不能做简单重复，没有任何意义的东西，做这个东西久了只能耗费自己的生命。</p></div>
+</div>
+
+<div class="card" data-cat="人性洞察">
+  <span class="card-n">30</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">人性洞察</span></div>
+  <div class="card-title">大众需要的，不是真相，而是幻觉</div>
+  <div class="card-div"></div>
+  <div class="card-hl">让你及时行乐的，凡是谁能研发这样的产品谁就能赚的盆满钵满！因为这个世界的本质是金字塔结构。</div>
+  <div class="card-body"><p>大众需要的，不是真相，而是幻觉。需要的不是价值，而是安慰。需要的只是爽文，而不是知识。需要的不是长期利益，而是短期利益。</p></div>
+</div>
+
+<div class="card" data-cat="财富事业">
+  <span class="card-n">31</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">财富事业</span></div>
+  <div class="card-title">财富自由的真正含义</div>
+  <div class="card-div"></div>
+  <div class="card-hl">财富自由指的是：收入、支出、储蓄和规划！只要这4个方面平衡，你就实现了财富自由。</div>
+  <div class="card-body"><p>所谓财富自由，并不是说你钱越多越好。这4个点必须是你自己在操控，不是别人操控你。你首先是一个完整意义上的独立人格的人，才可以！</p></div>
+</div>
+
+<div class="card" data-cat="处世智慧">
+  <span class="card-n">32</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">处世智慧</span></div>
+  <div class="card-title">爱出者爱返，福往者福来</div>
+  <div class="card-div"></div>
+  <div class="card-hl">失败了是教训，成功了是经验，都是获得，都回到了我自己身上！爱出者爱返，福往者福来！</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>给别人解决问题，真的是为别人着想！物质损失，精神得到！精神损失，物质得到！物质、精神都损失，经历得到！最终收获了一个稳重、成熟、历练、豁达的自己！成己达人，成人达己！人人为我，我为人人！</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">33</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">内心七条守则</div>
+  <div class="card-div"></div>
+  <div class="card-hl">真正的强大是：我知道自己的优点，也知道自己的缺点，但是我要改变我的缺点——是因为我想变得更好，而不是因为你的攻击。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p><strong>一，</strong>什么时候都不允许自己伤害自己。所有的负面情绪要尽快让他走，时间越短越好。</p><p><strong>二，</strong>谈恋爱重点是谈三观、认知、思维、目标、方向。谈了之后还要去验证。</p><p><strong>三，</strong>没有经济价值，没有利益，不要给任何人提供情绪价值。</p><p><strong>四，</strong>放下，放下，专注做事情。</p><p><strong>五，</strong>别人贬低质疑你，千万不要自证或反驳，而是采取反问的方式。</p><p><strong>六，</strong>与别人沟通，不谈对错，不谈立场，不能批判。尊重、包容、理解。</p><p><strong>七，</strong>让他感觉到你持续的有价值，永远感觉到他不配，他就会持续不断进行投资。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="人性洞察">
+  <span class="card-n">34</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">人性洞察</span></div>
+  <div class="card-title">人与人之间：利益驱动，情绪表现</div>
+  <div class="card-div"></div>
+  <div class="card-hl">在金钱面前，爱情一文不值。当今社会没有爱情，只有价值交换，你有价值，有人会越来越爱你。好好爱自己吧！</div>
+  <div class="card-body"><p>人和人之间的关系是利益驱动，不是情绪驱动。但表现形式是情绪驱动。这个一定要分清楚。你只要专注提升自己的价值，你就不会陷在纠缠的漩涡里。</p></div>
+</div>
+
+<div class="card" data-cat="关系情感">
+  <span class="card-n">35</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">关系情感</span></div>
+  <div class="card-title">爱一个人的三条原则</div>
+  <div class="card-div"></div>
+  <div class="card-hl">爱一个人，与他无关！</div>
+  <div class="card-body"><p><strong>第一，</strong>不要占有任何人</p><p><strong>第二，</strong>你付出的东西，一定不能求回报</p><p><strong>第三，</strong>你给不了别人的价值，你要祝福对方</p></div>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">36</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">四象限时间管理法则</div>
+  <div class="card-div"></div>
+  <div class="card-hl">把主要的精力和时间集中地放在处理那些重要但不紧急的任务上，这样可以做到未雨绸缪，防患于未然。</div>
+  <div class="card-body"><p><strong>第一象限：</strong>重要且紧急——优先处理</p><p><strong>第二象限：</strong>重要非紧急——未雨绸缪</p><p><strong>第三象限：</strong>紧急非重要——尽量减少</p><p><strong>第四象限：</strong>非重要非紧急——避免发生</p></div>
+</div>
+
+<div class="card" data-cat="认知思维">
+  <span class="card-n">37</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">认知思维</span></div>
+  <div class="card-title">思考问题的五个维度</div>
+  <div class="card-div"></div>
+  <div class="card-hl">综合起来之后，你就知道自己该怎么办了。要结合自己的三观和人生目标，短期利益和长期利益相结合，自己利益和集体利益相结合。</div>
+  <div class="card-body"><p>第一，从这个地方这角度思考。第二，从时间的角度去思考，把时间拉长去看。第三，从自己的角度去看是怎么回事？第四，从别人的角度去看是怎么回事？第五，这个圈外的人是怎么看的？</p></div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">38</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">解决问题的四种层次</div>
+  <div class="card-div"></div>
+  <div class="card-hl">最高境界：看到系统的全局，关注系统中的矛盾、因果、资源流动和反馈关系，给出通盘的系统性解决方案。</div>
+  <div class="card-body"><p><strong>第一，</strong>对于问题出现的症状进行解决——最基本、最表面的方法。</p><p><strong>第二，</strong>撬动杠杆解决问题——借势，4两拨千斤，如商鞅的"徙木立信"。</p><p><strong>第三，</strong>生态解决问题——利用做局，通过布局和造势实现目的。</p><p><strong>第四，</strong>系统性解决——看到系统的全局，关注矛盾、因果、资源流动和反馈关系。</p></div>
+</div>
+
+<div class="card" data-cat="处世智慧">
+  <span class="card-n">39</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">处世智慧</span></div>
+  <div class="card-title">人脉的六大来源</div>
+  <div class="card-div"></div>
+  <div class="card-hl">在诱惑面前变心是本能，但忠诚是人的选择。</div>
+  <div class="card-body"><p>第一是血缘。第二是情缘。第三是学缘。第四是事缘。第五是地缘。第六是客缘。第七是随缘。</p><p>经营好人脉，主要有：医生、律师、财税管理、考学规划、理财大师、善于搞事的、具有宣传能力的人。</p></div>
+</div>
+
+<div class="card" data-cat="处世智慧">
+  <span class="card-n">40</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">处世智慧</span></div>
+  <div class="card-title">众争之地勿往，久利之事不为</div>
+  <div class="card-div"></div>
+  <div class="card-hl">众争之地勿往，久利之事不为。</div>
+  <div class="card-body"><p>别人都挣的东西，你就要看清楚为什么会出现这种状况，看看到底是谁在做局？为什么会出现这种状况？再选择怎么办？</p></div>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">41</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">没有父母托举的普通人，只有两条路</div>
+  <div class="card-div"></div>
+  <div class="card-hl">普通人想要翻身，就得对自己够狠。既然没有父母的托举，那就狠下心来，重构自己的世界观，闯出一条属于自己的路。</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>没有父母托举的普通人，往往只有两条截然不同的路：要么懵懂半生，困在父母的影子里；要么奋起反抗，抓住每一次时代的机遇，逆天改命。</p><p>人生清醒的第一步，就是认清自己的底牌，明白自己有什么筹码。不盲目乐观，也不消极悲观，以达观的心态冷静对待命运中的每一次机会。每个家族都有一本隐形的账本，父母不努力，欠下的债就会落到下一代身上。家族要兴旺，每一代人都得扛起责任。</p></div>
+  </details>
+</div>
+
+<div class="card" data-cat="自我成长">
+  <span class="card-n">42</span>
+  <div class="card-tag"><span class="tag-dot"></span><span class="tag-label">自我成长</span></div>
+  <div class="card-title">继续干</div>
+  <div class="card-div"></div>
+  <div class="card-hl">看不清叫内耗，纠结也叫内耗，摇摆不定也叫内耗，后悔也叫内耗！实际上没有必要内耗，因为你所有的经历在成就了你现在的自己。直面，继续干！</div>
+  <details><summary>展开全文</summary>
+  <div class="card-body"><p>人生无法重新启动，但我们可以从每一个选择点重新出发！没有岁月静好，更没有一成不变。你想开了，你的认知思维到了，一切都会改变。你想不开，一切都会照旧。</p><p>一个人最应该放下的是期待，一个人如果没有期待，他就能立地成佛了。所有的心理创伤和心理治疗都是信念问题。一个人的信念，可以把一个人搞死，也可以战胜无数的困难和挫折走向成功。</p></div>
+  </details>
+</div>
+
+</div><!-- /grid -->
+
+<footer>
+  <div class="footer-orn">
+    <span></span><i></i><span></span>
+  </div>
+  <div class="footer-txt">爸爸的话 · 人生路上，愿你常翻常新</div>
+</footer>
+
+<script>
+var activeF = '全部';
+
+function setF(btn) {
+  document.querySelectorAll('.nf').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+  activeF = btn.getAttribute('data-f');
+  applyFilter();
+}
+
+function doSearch(val) { applyFilter(val); }
+
+function applyFilter(searchVal) {
+  var q = (searchVal || document.querySelector('.nav-search').value || '').toLowerCase().trim();
+  var n = 0;
+  document.querySelectorAll('.card').forEach(function(c) {
+    var catMatch = activeF === '全部' || c.getAttribute('data-cat') === activeF;
+    var textMatch = !q || c.textContent.toLowerCase().includes(q);
+    var show = catMatch && textMatch;
+    c.setAttribute('data-hide', show ? '0' : '1');
+    if (show) n++;
+  });
+  document.getElementById('cnt').textContent = n + ' / 42';
+}
+</script>
+</body>
+</html>
